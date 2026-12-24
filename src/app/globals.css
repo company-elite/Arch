@@ -35,7 +35,7 @@ img{display:block;max-width:100%}
 
 .grain-overlay::after{content:"";position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.mayova-navbar{position:fixed;top:0;left:0;right:0;z-index:60;height:82px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;color:var(--charcoal);background:rgba(255,255,255,.96);direction:ltr;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:opacity .4s,transform .4s,color .5s,background .4s}.mayova-navbar.past-hero{color:var(--charcoal);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.mayova-navbar.hidden{opacity:0;transform:translateY(-20px);pointer-events:none}.mayova-navbar.visible,.mayova-navbar.menu-open{opacity:1;transform:translateY(0)}.mayova-navbar.menu-open{background:var(--cream);color:var(--charcoal)}
+.mayova-navbar{position:fixed;top:0;left:0;right:0;z-index:60;height:82px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;color:var(--charcoal);background:rgba(243,239,230,.94);direction:ltr;box-shadow:0 8px 28px rgba(74,62,43,.10);transition:opacity .42s,transform .42s,color .5s,background .35s}.mayova-navbar.past-hero{color:var(--charcoal);background:rgba(243,239,230,.94);backdrop-filter:blur(18px) saturate(115%);border-bottom:1px solid rgba(212,175,55,.34)}.mayova-navbar.hidden{opacity:0;transform:translateY(-105%);pointer-events:none}.mayova-navbar.visible,.mayova-navbar.menu-open{opacity:1;transform:translateY(0)}.mayova-navbar.menu-open{background:rgba(248,244,235,.98);color:var(--charcoal)}
 .mayova-brand{display:flex;align-items:center;gap:12px;min-height:44px}.mayova-monogram{width:32px;height:48px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:10px}.mayova-wordmark{display:grid}.mayova-wordmark strong{font-family:var(--font-display);font-size:13px;letter-spacing:.24em}.mayova-wordmark small{font-size:7px;margin-top:3px;letter-spacing:.12em}
 .mayova-navbar nav{display:flex;gap:32px;margin-right:40px}.mayova-navbar nav a,.mayova-search{font-size:10px;letter-spacing:.18em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;transition:color .3s,opacity .3s}.mayova-navbar nav a:hover,.mayova-navbar nav a.active{color:var(--warm-gold)}.mayova-search{border:0;background:transparent;color:inherit}
 
@@ -88,9 +88,9 @@ img{display:block;max-width:100%}
 /* Studio Haven-inspired visual system, adapted for AL RIFAEE */
 ::selection{background:var(--gold);color:var(--black)}
 
-.mayova-navbar{height:80px;padding:0 30px;direction:rtl;color:var(--black);background:rgba(255,255,255,.97);box-shadow:0 2px 10px rgba(0,0,0,.1);backdrop-filter:blur(10px);opacity:1;transform:none;transition:background .3s ease,box-shadow .3s ease}
-.mayova-navbar.hidden{opacity:1;transform:none;pointer-events:auto}
-.mayova-navbar.menu-open{background:var(--white);color:var(--black)}
+.mayova-navbar{height:80px;padding:0 30px;direction:rtl;color:var(--black);background:rgba(243,239,230,.94);box-shadow:0 8px 28px rgba(74,62,43,.10);backdrop-filter:blur(18px) saturate(115%);border-bottom:1px solid rgba(212,175,55,.34);opacity:1;transform:translateY(0);transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .42s ease,background .35s ease,box-shadow .35s ease}
+.mayova-navbar.navbar-hidden{opacity:0;transform:translateY(-105%);pointer-events:none}
+.mayova-navbar.menu-open{background:rgba(248,244,235,.98);color:var(--black);box-shadow:0 12px 34px rgba(74,62,43,.14)}
 .mayova-brand{direction:ltr;gap:12px}
 .mayova-monogram{width:36px;height:44px;border:1px solid var(--gold);border-radius:0;color:var(--gold);font-size:12px;transition:background .25s ease,color .25s ease}
 .mayova-brand:hover .mayova-monogram{background:var(--gold);color:var(--white)}

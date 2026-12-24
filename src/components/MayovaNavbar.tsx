@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "/#home", label: "الرئيسية" },
@@ -14,11 +14,32 @@ const links = [
 
 export default function MayovaNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const movingDown = currentY > previousY;
+
+      setHidden(movingDown && currentY > 120 && !menuOpen);
+      previousY = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen]);
+
+  const toggleMenu = () => {
+    setHidden(false);
+    setMenuOpen((open) => !open);
+  };
 
   return (
     <header
-      className={`mayova-navbar ${menuOpen ? "menu-open" : ""}`}
+      className={`mayova-navbar ${menuOpen ? "menu-open" : ""} ${hidden ? "navbar-hidden" : ""}`}
       onKeyDown={(event) => {
         if (event.key === "Escape") closeMenu();
       }}
@@ -40,7 +61,7 @@ export default function MayovaNavbar() {
         aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"}
         aria-expanded={menuOpen}
         aria-controls="mobile-navigation"
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={toggleMenu}
       >
         <span /><span />
       </button>

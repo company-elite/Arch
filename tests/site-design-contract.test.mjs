@@ -50,3 +50,15 @@ test("animated drafting background is global, subtle, and respects reduced motio
   assert.match(styles, /@keyframes\s+architectural-draw/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
 });
+
+test("top navigation is cream-colored and hides while scrolling down", () => {
+  const navbarRules = styles.match(/\.mayova-navbar\{[^}]*\}/g) ?? [];
+  const navbarRule = navbarRules.find((rule) => rule.includes("background:rgba(243,239,230,.94)"));
+  assert.ok(navbarRule, "missing cream top navigation style rule");
+  assert.match(navbarRule, /background:rgba\(243,239,230,\.94\)/);
+  assert.match(styles, /backdrop-filter:blur/);
+  assert.match(styles, /\.mayova-navbar\.navbar-hidden\{[^}]*transform:translateY\(-105%\)/);
+  assert.ok(navbar.includes("navbar-hidden"), "missing navbar-hidden class binding");
+  assert.match(navbar, /window\.addEventListener\("scroll"/);
+  assert.doesNotMatch(navbarRule, /-webkit-backdrop-filter/);
+});
