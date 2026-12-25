@@ -16,6 +16,15 @@ const navItems = [
   { name: "التواصل", href: "/#contact" },
 ];
 
+const enNavItems = [
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#about" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Services", href: "/#services" },
+  { name: "Philosophy", href: "/#principles" },
+  { name: "Contact", href: "/#contact" },
+];
+
 const EXPAND_SCROLL_THRESHOLD = 80;
 
 const containerVariants = {
@@ -71,6 +80,7 @@ export function AnimatedNavFramer() {
   const [isExpanded, setExpanded] = React.useState(true);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isMobile, setIsMobile] = React.useState(false);
+  const [language, setLanguage] = React.useState<"ar" | "en">("ar");
   const pathname = usePathname();
   const [activeHash, setActiveHash] = React.useState("#home");
   const { scrollY } = useScroll();
@@ -90,11 +100,32 @@ export function AnimatedNavFramer() {
   }, []);
 
   React.useEffect(() => {
+    const savedLanguage = window.localStorage.getItem("site-language");
+    if (savedLanguage !== "en") return;
+    const frameId = window.requestAnimationFrame(() => setLanguage("en"));
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
+
+  React.useEffect(() => {
     const updateHash = () => setActiveHash(window.location.hash || "#home");
     updateHash();
     window.addEventListener("hashchange", updateHash);
     return () => window.removeEventListener("hashchange", updateHash);
   }, [pathname]);
+
+  React.useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }, [language]);
+
+  const toggleLanguage = () => {
+    const nextLanguage = language === "ar" ? "en" : "ar";
+    setLanguage(nextLanguage);
+    window.localStorage.setItem("site-language", nextLanguage);
+    document.documentElement.lang = nextLanguage;
+    document.documentElement.dir = nextLanguage === "ar" ? "rtl" : "ltr";
+    window.dispatchEvent(new CustomEvent("site-language-change", { detail: { language: nextLanguage } }));
+  };
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (isMobile) return;
@@ -124,6 +155,8 @@ export function AnimatedNavFramer() {
     return pathname === href;
   };
 
+  const localizedNavItems = language === "ar" ? navItems : enNavItems;
+
   return (
     <>
       <header className="fixed top-5 left-1/2 z-[70] w-[min(calc(100%-32px),1060px)] -translate-x-1/2" dir="rtl">
@@ -151,7 +184,7 @@ export function AnimatedNavFramer() {
               !isExpanded && "pointer-events-none",
             )}
           >
-            {navItems.map((item) => (
+            {localizedNavItems.map((item) => (
               <motion.div key={item.name} variants={itemVariants}>
                 <Link
                   href={item.href}
@@ -183,15 +216,27 @@ export function AnimatedNavFramer() {
                   : "border border-transparent",
               )}
             >
-              جميع المشاريع ↗
+              {language === "ar" ? "جميع المشاريع" : "All Projects"} ↗
             </Link>
           </motion.div>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleLanguage();
+            }}
+            className="mx-2 hidden h-9 shrink-0 items-center gap-1 rounded-full border border-[#b28a45]/45 bg-white/20 px-2 text-[11px] font-semibold text-[#2b2924] md:flex"
+            aria-label={language === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+          >
+            <span className="text-[#b28a45]">{language === "ar" ? "EN" : "AR"}</span>
+          </button>
 
           <motion.div
             className="flex min-w-0 flex-1 items-center justify-center gap-0.5 px-1 md:hidden"
             aria-label="الصفحات الرئيسية"
           >
-            {[navItems[0], navItems[5]].map((item) => (
+            {[localizedNavItems[0], localizedNavItems[5]].map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -218,9 +263,21 @@ export function AnimatedNavFramer() {
                   : "border border-transparent",
               )}
             >
-              جميع المشاريع
+              {language === "ar" ? "جميع المشاريع" : "All Projects"}
             </Link>
           </motion.div>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleLanguage();
+            }}
+            className="ml-1 flex h-9 shrink-0 items-center gap-1 rounded-full border border-[#b28a45]/45 bg-white/20 px-2 text-[10px] font-semibold text-[#2b2924] md:hidden"
+            aria-label={language === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+          >
+            <span className="text-[#b28a45]">{language === "ar" ? "EN" : "AR"}</span>
+          </button>
 
           <button
             type="button"
@@ -252,7 +309,7 @@ export function AnimatedNavFramer() {
             className="mt-2 grid gap-1 rounded-3xl border border-black/10 bg-[#f3efe6]/95 p-3 shadow-xl backdrop-blur-md md:hidden"
             aria-label="التنقل على الشاشات الصغيرة"
           >
-            {navItems.map((item) => (
+            {localizedNavItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -275,7 +332,7 @@ export function AnimatedNavFramer() {
                 pathname === "/about" && "border border-[#b28a45]/45 bg-white/40 before:bg-[#b28a45]",
               )}
             >
-              عن الاستوديو
+              {language === "ar" ? "عن الاستوديو" : "About the Studio"}
             </Link>
             <Link
               href="/news"
@@ -286,7 +343,7 @@ export function AnimatedNavFramer() {
                 pathname === "/news" && "border border-[#b28a45]/45 bg-white/40 before:bg-[#b28a45]",
               )}
             >
-              الأخبار
+              {language === "ar" ? "الأخبار" : "News"}
             </Link>
           </motion.nav>
         )}

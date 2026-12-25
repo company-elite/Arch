@@ -23,7 +23,7 @@ test("homepage follows the documented Studio Haven section structure", () => {
   for (const section of ["home", "about", "projects", "services", "principles", "contact"]) {
     assert.ok(navbar.includes(`/#${section}`), `navigation is missing /#${section}`);
   }
-  assert.match(home, /mailto:hello@alrifaee\.com/);
+  assert.match(home, /mailto:archahmadrefaee@gmail\.com/);
 });
 
 test("AL RIFAEE keeps Arabic RTL metadata while using the documented palette", () => {

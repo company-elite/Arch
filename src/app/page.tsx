@@ -115,7 +115,7 @@ export default function Home() {
           <p className="studio-eyebrow">التواصل</p>
           <h2>لنصنع مساحة ذات معنى.</h2>
           <p>شاركونا فكرتكم، وسنبدأ معاً بفهم احتياجات المشروع ومكانه.</p>
-          <a className="studio-gold-button" href="mailto:hello@alrifaee.com">hello@alrifaee.com</a>
+          <a className="studio-gold-button" href="mailto:archahmadrefaee@gmail.com">archahmadrefaee@gmail.com</a>
         </div>
         <div className="studio-contact-image" data-reveal>
           <Image
