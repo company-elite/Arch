@@ -23,6 +23,14 @@ export default function MayovaProjects() {
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
               />
+              <span className="studio-project-index" aria-hidden="true">{project.id}</span>
+              <span className="studio-project-plan" aria-hidden="true">
+                <span className="studio-project-compass-n">N</span>
+                <span className="studio-project-compass-s">S</span>
+                <span className="studio-project-compass-e">E</span>
+                <span className="studio-project-compass-w">W</span>
+                <i /><i /><i />
+              </span>
             </div>
             <div className="studio-project-overlay">
               <span>{project.category} · {project.id}</span>

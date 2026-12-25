@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import MayovaNavbar from "@/components/MayovaNavbar";
+import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import AssemblyHero from "@/components/AssemblyHero";
 import MayovaProjects from "@/components/MayovaProjects";
 import MayovaFooter from "@/components/MayovaFooter";
 import ScrollReveal from "@/components/ScrollReveal";
+import HowItWorks from "@/components/ui/how-it-works";
 
 const services = [
   { number: "01", title: "تصميم معماري", description: "تصاميم ومخططات ومساقط وواجهات متكاملة." },
@@ -23,7 +24,7 @@ export default function Home() {
   return (
     <main className="studio-site">
       <ScrollReveal />
-      <MayovaNavbar />
+      <AnimatedNavFramer />
       <AssemblyHero />
 
       <section id="about" className="studio-about studio-section">
@@ -34,6 +35,13 @@ export default function Home() {
         </header>
         <div className="studio-about-content" data-reveal>
           <div className="studio-about-image">
+            <span className="studio-about-plan" aria-hidden="true">
+              <span className="studio-compass-n">N</span>
+              <span className="studio-compass-s">S</span>
+              <span className="studio-compass-e">E</span>
+              <span className="studio-compass-w">W</span>
+              <i /><i /><i />
+            </span>
             <Image
               src="/projects/photo_31_2026-11-27_14-16-23.jpg"
               alt="مشهد معماري من أعمال AL RIFAEE"
@@ -72,15 +80,13 @@ export default function Home() {
           <h2>حلول متكاملة مصممة بعناية.</h2>
           <span className="studio-heading-rule" aria-hidden="true" />
         </header>
-        <div className="studio-service-grid">
-          {services.map((service) => (
-            <article className="studio-service-card" key={service.number} data-reveal>
-              <span className="studio-card-number">{service.number}</span>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </article>
-          ))}
-        </div>
+        <HowItWorks
+          features={services.map((service) => ({
+            number: service.number,
+            title: service.title,
+            description: service.description,
+          }))}
+        />
       </section>
 
       <section id="principles" className="studio-principles-band">
@@ -89,15 +95,19 @@ export default function Home() {
           <h2>تصميم ينطلق من المكان والإنسان.</h2>
           <span className="studio-heading-rule" aria-hidden="true" />
         </header>
-        <div className="studio-principle-grid">
-          {principles.map((principle) => (
-            <article className="studio-principle-card" key={principle.number} data-reveal>
-              <span className="studio-card-number">{principle.number}</span>
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
-            </article>
-          ))}
-        </div>
+        <HowItWorks
+          features={principles.map((principle) => ({
+            number: principle.number,
+            title: principle.title,
+            description: principle.description,
+          }))}
+          className="studio-how-it-works--principles"
+          stepPositions={[
+            { className: "md:absolute md:top-[10%] md:right-[0]", rotate: "rotate-8" },
+            { className: "md:absolute md:top-[36%] md:left-[0]", rotate: "-rotate-8" },
+            { className: "md:absolute md:top-[86%] md:right-[0]", rotate: "rotate-8" },
+          ]}
+        />
       </section>
 
       <section id="contact" className="studio-contact studio-section">

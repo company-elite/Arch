@@ -1,9 +1,9 @@
-import MayovaNavbar from "@/components/MayovaNavbar";
+import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import MayovaFooter from "@/components/MayovaFooter";
 
 export default function AboutPage() {
   return <main>
-    <MayovaNavbar />
+    <AnimatedNavFramer />
     <header className="mayova-page-header"><p>الاستوديو</p><h1>نبذة عن AL RIFAEE</h1></header>
     <section className="mayova-about-story">
       <div><p>قصتنا</p><h2>كل مساحة تحمل قصة تنتظر أن تُروى.</h2></div>

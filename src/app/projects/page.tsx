@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import MayovaNavbar from "@/components/MayovaNavbar";
+import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import MayovaFooter from "@/components/MayovaFooter";
 
 type Project = {
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
   const visible = active === "الكل" ? projects : projects.filter((project) => project.category === active);
 
   return <main>
-    <MayovaNavbar />
+    <AnimatedNavFramer />
     <header className="mayova-page-header"><p>المشاريع</p><h1>مختارات الأعمال</h1></header>
     <section className="mayova-page-filters" aria-label="تصفية المشاريع حسب التصنيف">
       {categories.map((category) => (
@@ -49,6 +49,8 @@ export default function ProjectsPage() {
         <article key={id}>
           <div className="mayova-page-card-media">
             <Image src={`/projects/${image}`} alt={title} fill sizes="(max-width:900px) 100vw, 50vw" />
+            <span className="mayova-page-card-index" aria-hidden="true">{id}</span>
+            <span className="mayova-page-card-plan" aria-hidden="true"><i /><i /><i /></span>
           </div>
           <div className="mayova-page-card-meta"><p>{category} · 2026</p><h2>{title}</h2><span>{location}</span></div>
         </article>

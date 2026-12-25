@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import MayovaNavbar from "@/components/MayovaNavbar";
+import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import MayovaFooter from "@/components/MayovaFooter";
 
 type NewsItem = {
@@ -26,7 +26,7 @@ export default function NewsPage() {
   const visible = active === "الكل" ? news : news.filter((item) => item.category === active);
 
   return <main>
-    <MayovaNavbar />
+    <AnimatedNavFramer />
     <header className="mayova-page-header"><p>المجلة</p><h1>الأخبار والأحداث</h1></header>
     <section className="mayova-page-filters" aria-label="تصفية الأخبار حسب التصنيف">
       {categories.map((category) => (
